@@ -1,33 +1,126 @@
 <!doctype html>
 <html lang="tr">
-<head> 
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5SZRZQS"></script>
+<head>
+<meta charset="utf-8">
+
+<!-- Google Ads - Consent Mode v2 -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script> 
- <!-- Event snippet for Web Sitesi - WhatsApp Tıklaması conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-<script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18115220044/uUmxCNHJqscdEMykgb5D',
-      'event_callback': callback
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+const consentKey = 'zerenler_cookie_consent_v1';
+let adsConsent = false;
+let googleTagLoaded = false;
+
+const deniedConsent = {
+  ad_storage: 'denied',
+  analytics_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+};
+
+gtag('consent', 'default', deniedConsent);
+
+function loadGoogleTag() {
+  adsConsent = true;
+
+  gtag('consent', 'update', {
+    ad_storage: 'granted',
+    analytics_storage: 'denied',
+    ad_user_data: 'granted',
+    ad_personalization: 'denied'
   });
-  return false;
+
+  if (!googleTagLoaded) {
+    googleTagLoaded = true;
+
+    gtag('set', 'allow_ad_personalization_signals', false);
+    gtag('js', new Date());
+    gtag('config', 'AW-18115220044');
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18115220044';
+    document.head.appendChild(script);
+  }
 }
-</script>
-<script>
+
+function getConsent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(consentKey));
+    if (saved && saved.expires > Date.now()) {
+      return saved.choice;
+    }
+  } catch (e) {}
+  return null;
+}
+
+let cookieChoice = getConsent();
+
+if (cookieChoice === 'accepted') {
+  loadGoogleTag();
+}
+
+function setCookieConsent(choice) {
+  const wasLoaded = googleTagLoaded;
+  cookieChoice = choice;
+  let saved = false;
+
+  try {
+    localStorage.setItem(consentKey, JSON.stringify({
+      choice: choice,
+      expires: Date.now() + 180 * 86400000
+    }));
+    saved = true;
+  } catch (e) {}
+
+  if (choice === 'accepted') {
+    loadGoogleTag();
+  } else {
+    adsConsent = false;
+    gtag('consent', 'update', deniedConsent);
+
+    document.cookie.split(';').forEach(function(cookie) {
+      const name = cookie.split('=')[0].trim();
+      if (name.startsWith('_gcl_')) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=zerenlernakliyat.com.tr';
+      }
+    });
+
+    if (wasLoaded && saved) {
+      window.location.reload();
+      return;
+    }
+  }
+
+  document.getElementById('zn-cookie-banner').hidden = true;
+}
+
+/* WhatsApp conversion */
+function gtag_report_conversion() {
+  if (!adsConsent) return;
+
+  gtag('event', 'conversion', {
+    send_to: 'AW-18115220044/uUmxCNHJqscdEMykgb5D'
+  });
+}
+
+/* WhatsApp and phone click tracking */
 document.addEventListener('click', function(e) {
-  const link = e.target.closest('a[href^="https://wa.me/"]');
-  if (link) {
+  if (!adsConsent) return;
+
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+
+  if (link.getAttribute('href').startsWith('https://wa.me/')) {
     gtag_report_conversion();
+  }
+
+  if (link.getAttribute('href').startsWith('tel:')) {
+    gtag('event', 'conversion', {
+      send_to: 'AW-18115220044/4cC7CN73sscdEMykgb5D'
+    });
   }
 });
 
@@ -36,20 +129,114 @@ document.addEventListener('submit', function(e) {
     gtag_report_conversion();
   }
 }, true);
-</script>
-<!-- Google Ads - Telefon Tiklamasi -->
-<script>
-document.addEventListener('click', function(e) {
-  const link = e.target.closest('a[href^="tel:"]');
-  if (link) {
-    gtag('event', 'conversion', {
-      'send_to': 'AW-18115220044/4cC7CN73sscdEMykgb5D'
-    });
-  }
+
+/* Cookie consent panel */
+document.addEventListener('DOMContentLoaded', function() {
+  const panel = document.createElement('div');
+  panel.id = 'zn-cookie-banner';
+  panel.hidden = cookieChoice !== null;
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', 'Çerez tercihleri');
+
+  panel.innerHTML = `
+    <strong>Çerez Tercihleriniz</strong>
+    <p>İzninizle Google Ads reklam performansını
+    ve telefon/WhatsApp tıklamalarını ölçmek için
+    reklam çerezleri kullanıyoruz. Tercihinizi
+    istediğiniz zaman değiştirebilirsiniz.</p>
+    <p>Reddetmeniz iletişim hizmetlerimizi etkilemez.
+    Tercihiniz 180 gün boyunca saklanır.</p>
+    <div class="zn-cookie-buttons">
+      <button type="button" id="zn-cookie-accept">Kabul Et</button>
+      <button type="button" id="zn-cookie-reject">Reddet</button>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.id = 'zn-cookie-settings';
+  settings.textContent = 'Çerez Tercihleri';
+  document.body.appendChild(settings);
+
+  document.getElementById('zn-cookie-accept').onclick =
+    function() { setCookieConsent('accepted'); };
+
+  document.getElementById('zn-cookie-reject').onclick =
+    function() { setCookieConsent('rejected'); };
+
+  settings.onclick = function() {
+    panel.hidden = !panel.hidden;
+  };
 });
 </script>
 
-<meta charset="utf-8">
+<style>
+#zn-cookie-banner {
+  position: fixed;
+  bottom: 65px;
+  left: 15px;
+  width: calc(100% - 30px);
+  max-width: 400px;
+  box-sizing: border-box;
+  background: #101218;
+  color: #ffffff;
+  border: 1px solid #c8a45d;
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 99999;
+  box-shadow: 0 8px 30px rgba(0,0,0,.3);
+  font-family: Arial, sans-serif;
+}
+
+#zn-cookie-banner[hidden] {
+  display: none !important;
+}
+
+#zn-cookie-banner strong {
+  font-size: 18px;
+  color: #e6c378;
+}
+
+#zn-cookie-banner p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 10px 0;
+}
+
+.zn-cookie-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.zn-cookie-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #c8a45d;
+  border-radius: 7px;
+  background: #c8a45d;
+  color: #101218;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#zn-cookie-settings {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  z-index: 99998;
+  background: #101218;
+  color: #e6c378;
+  border: 1px solid #c8a45d;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+</style>
+ 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c0e">
 <title>Zerenler Nakliyat | Beykoz Evden Eve Nakliyat, İstanbul & Şehirler Arası</title>
