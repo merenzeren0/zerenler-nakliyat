@@ -37,6 +37,18 @@ document.addEventListener('submit', function(e) {
   }
 }, true);
 </script>
+<!-- Google Ads - Telefon Tiklamasi -->
+<script>
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[href^="tel:"]');
+  if (link) {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18115220044/4cC7CN73sscdEMykgb5D'
+    });
+  }
+});
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c0e">
