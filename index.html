@@ -124,11 +124,7 @@ document.addEventListener('click', function(e) {
   }
 });
 
-document.addEventListener('submit', function(e) {
-  if (e.target.id === 'quoteForm') {
-    gtag_report_conversion();
-  }
-}, true);
+/* Quote form conversion is reported once by the validated final submit handler. */
 
 /* Cookie consent panel */
 document.addEventListener('DOMContentLoaded', function() {
@@ -430,6 +426,19 @@ section{padding:90px 0;scroll-margin-top:125px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
 .form button{width:100%;margin-top:14px;border:0}
 .formNote{font-size:11px;color:#888;margin-top:9px;text-align:center}
+.quoteIntro{font-size:14px!important;line-height:1.55!important;color:#64666a!important;margin:0 0 18px!important}
+.quoteProgress{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.quoteProgress span{display:flex;align-items:center;gap:7px;border-radius:6px;background:#f1eee8;color:#5d5b56;padding:10px 8px;font-size:12px;font-weight:750;line-height:1.35}
+.quoteProgress span.active{background:#17191c;color:#fff}.quoteProgress b{display:grid;place-items:center;border-radius:50%;background:#d6b674;color:#111;min-width:24px;height:24px;font-size:12px}
+.quoteStep,.quoteChoices{border:0;padding:0;margin:0;min-width:0}.quoteStep[hidden]{display:none!important}
+.quoteGroup.full{grid-column:1/-1;font-size:14px;font-weight:850;border-top:1px solid #e7e1d6;padding-top:13px;margin-top:5px}
+.quoteChoices{margin-top:22px;border-top:1px solid #e7e1d6;padding-top:9px}.quoteChoices legend{font-size:14px;font-weight:850;padding:0 8px 0 0}
+.quoteChoice{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:13px;color:#343434;cursor:pointer;line-height:1.5}.quoteChoice input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:#a87d36}.quoteChoices small{display:block;color:#6a6a6a;font-size:11px;margin-top:5px}
+.quotePhoto{background:#f4f1e9;border:1px solid #e7e1d6;border-radius:6px;padding:15px;margin:20px 0 6px}.quotePhoto strong{font-size:14px}.quotePhoto p{color:#555!important;font-size:12px!important;line-height:1.6!important;margin:5px 0 0}
+.form .quoteSend{background:#167a48;color:white;box-shadow:none}.form .quoteBack{background:transparent;border:1px solid #ddd9d0;color:#333;margin-top:8px}
+.quoteBenefits{padding:0;margin:24px 0 0;list-style:none;display:grid;gap:10px}.quoteBenefits li{color:#e7e7e7;font-size:14px;display:flex;gap:10px;align-items:flex-start}.quoteBenefits li:before{content:"✓";color:#efd49a;font-weight:900}
+.form :focus-visible{outline:2px solid #a87d36;outline-offset:2px}
+@media(max-width:650px){.form{padding:20px 16px}.quoteProgress span{font-size:11px;padding:9px 6px}.quoteProgress b{min-width:21px;height:21px}.quoteChoice{font-size:14px}.quoteGroup.full{grid-column:1/-1}}
 
 .faq{max-width:920px;margin:auto}
 .faq details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -565,6 +574,13 @@ footer h4{color:#fff;margin:0 0 15px}footer a{display:block;margin:8px 0;font-si
       <div class="eyebrow">Hızlı iletişim</div>
       <h2>Taşınmanız için ücretsiz ön değerlendirme alın.</h2>
       <p>Formu doldurduğunuzda bilgileriniz WhatsApp mesajına hazırlanır. Göndermeden önce mesajı görüp düzenleyebilirsiniz.</p>
+      <ul class="quoteBenefits">
+        <li>Ücretsiz ekspertiz ve fiyat teklifi</li>
+        <li>Profesyonel paketleme ve taşıma</li>
+        <li>Kendi araç filomuz</li>
+        <li>İstanbul'un 39 ilçesinde hizmet</li>
+        <li>Şehirler arası taşımacılık</li>
+      </ul>
 
       <div class="contactCards">
         <a class="contactCard" href="tel:+905073842936"><small>Telefon 1</small><b>0507 384 29 36</b></a>
@@ -572,41 +588,55 @@ footer h4{color:#fff;margin:0 0 15px}footer a{display:block;margin:8px 0;font-si
       </div>
     </div>
 
-    <form class="form" id="quoteForm">
-      <h3>Ücretsiz Teklif Formu</h3>
-      <div class="formGrid">
-        <div class="field"><label>Ad Soyad</label><input id="name" placeholder="Adınız soyadınız"></div>
-        <div class="field"><label>Telefon</label><input id="phone" inputmode="tel" placeholder="05xx xxx xx xx"></div>
-        <div class="field"><label>Nereden?</label><input id="from" placeholder="İlçe / İl"></div>
-        <div class="field"><label>Nereye?</label><input id="to" placeholder="İlçe / İl"></div>
-        <div class="field"><label>Taşıma Türü</label>
-          <select id="type">
-            <option>Evden Eve Nakliyat</option>
-            <option>Şehirler Arası Nakliyat</option>
-            <option>Parça Eşya Taşıma</option>
-            <option>Eşya Depolama</option>
-            <option>Paketleme / Montaj</option>
-          </select>
-        </div>
-        <div class="field"><label>Tahmini Tarih</label><input id="date" type="date"></div>
-        <div class="field full"><label for="roomType">Daire Tipi (Oda Sayısı)</label>
-          <select id="roomType" name="roomType">
-            <option value="">Daire tipini seçiniz</option>
-            <option>1+0 (Stüdyo)</option>
-            <option>1+1</option>
-            <option>2+1</option>
-            <option>3+1</option>
-            <option>4+1</option>
-            <option>5+1</option>
-            <option>6+1 ve üzeri</option>
-            <option>Dubleks / Villa</option>
-            <option>Diğer / Uygulanamaz</option>
-          </select>
-        </div>
-        <div class="field full"><label>Not</label><textarea id="note" rows="3" placeholder="Kat, asansör, eşya miktarı veya eklemek istediğiniz bilgi"></textarea></div>
+    <form class="form" id="quoteForm" data-step="1">
+      <h3>Ücretsiz Nakliyat Teklifi Al</h3>
+      <p class="quoteIntro">Taşınma bilgilerinizi paylaşın, size özel teklif hazırlayalım.</p>
+      <div class="quoteProgress" aria-label="Form aşamaları">
+        <span id="quoteProgress1" class="active" aria-current="step"><b>1</b> Taşınma bilgileri</span>
+        <span id="quoteProgress2"><b>2</b> İletişim bilgileri</span>
       </div>
-      <button class="btn btnGold" type="submit">WhatsApp'tan Teklif İste</button>
-      <div class="formNote">Form gönderildiğinde WhatsApp açılır; mesaj sizin onayınızla gönderilir.</div>
+      <fieldset id="quoteStep1" class="quoteStep" aria-label="Taşınma bilgileri">
+        <div class="formGrid">
+          <div class="field"><label for="from">Nereden taşınıyorsunuz? *</label><input id="from" name="from" placeholder="İl / İlçe" required maxlength="150"></div>
+          <div class="field"><label for="to">Nereye taşınıyorsunuz? *</label><input id="to" name="to" placeholder="İl / İlçe" required maxlength="150"></div>
+          <div class="field"><label for="roomType">Daire tipi</label><select id="roomType" name="roomType"><option value="">Daire tipini seçiniz</option><option>1+0 (Stüdyo)</option><option>1+1</option><option>2+1</option><option>3+1</option><option>4+1</option><option>5+1</option><option>6+1 ve üzeri</option><option>Dubleks / Villa</option><option>Parça eşya / Diğer</option></select></div>
+          <div class="field"><label for="date">Tahmini taşınma tarihi</label><input id="date" name="date" type="date"></div>
+          <div class="field full"><label for="type">Taşıma türü</label><select id="type" name="type"><option>Evden Eve Nakliyat</option><option>Şehirler Arası Nakliyat</option><option>Parça Eşya Taşıma</option><option>Eşya Depolama</option><option>Paketleme / Montaj</option></select></div>
+          <div class="quoteGroup full">Mevcut eviniz</div>
+          <div class="field"><label for="fromFloor">Bulunduğu kat</label><select id="fromFloor" name="fromFloor"><option value="">Kat seçiniz</option><option>Bodrum</option><option>Zemin kat</option><option>1. kat</option><option>2. kat</option><option>3. kat</option><option>4. kat</option><option>5. kat</option><option>6. kat</option><option>7. kat</option><option>8. kat</option><option>9. kat</option><option>10. kat</option><option>11. kat</option><option>12. kat</option><option>13. kat</option><option>14. kat</option><option>15. kat</option><option>16. kat ve üzeri</option><option>Bilmiyorum</option></select></div>
+          <div class="field"><label for="fromLift">Asansör durumu</label><select id="fromLift" name="fromLift"><option value="">Seçiniz</option><option>Bina asansörü var</option><option>Bina asansörü yok</option><option>Bilmiyorum</option></select></div>
+          <div class="quoteGroup full">Yeni eviniz</div>
+          <div class="field"><label for="toFloor">Bulunduğu kat</label><select id="toFloor" name="toFloor"><option value="">Kat seçiniz</option><option>Bodrum</option><option>Zemin kat</option><option>1. kat</option><option>2. kat</option><option>3. kat</option><option>4. kat</option><option>5. kat</option><option>6. kat</option><option>7. kat</option><option>8. kat</option><option>9. kat</option><option>10. kat</option><option>11. kat</option><option>12. kat</option><option>13. kat</option><option>14. kat</option><option>15. kat</option><option>16. kat ve üzeri</option><option>Bilmiyorum</option></select></div>
+          <div class="field"><label for="toLift">Asansör durumu</label><select id="toLift" name="toLift"><option value="">Seçiniz</option><option>Bina asansörü var</option><option>Bina asansörü yok</option><option>Bilmiyorum</option></select></div>
+        </div>
+        <fieldset class="quoteChoices"><legend>Kolileme tercihiniz</legend>
+          <label class="quoteChoice"><input type="radio" name="packing" value="Kolilemeyi kendim yapacağım"><span>Kolilemeyi kendim yapacağım</span></label>
+          <label class="quoteChoice"><input type="radio" name="packing" value="Mutfak eşyalarının kolilenmesini istiyorum"><span>Mutfak eşyalarının kolilenmesini istiyorum</span></label>
+          <label class="quoteChoice"><input type="radio" name="packing" value="Tüm eşyalarımın kolilenmesini istiyorum"><span>Tüm eşyalarımın kolilenmesini istiyorum</span></label>
+          <small>Kolileme tercihi, mobilyaların koruyucu ambalajla paketlenmesinden ayrıdır.</small>
+        </fieldset>
+        <fieldset class="quoteChoices"><legend>Ek hizmet ihtiyaçlarınız</legend>
+          <label class="quoteChoice"><input type="checkbox" name="extras" value="Askılı kıyafetler için özel gardırop kolisi"><span>Askılı kıyafetler için özel gardırop kolisi</span></label>
+          <label class="quoteChoice"><input type="checkbox" name="extras" value="Mobilya söküm ve kurulum"><span>Mobilya söküm ve kurulum</span></label>
+          <label class="quoteChoice"><input type="checkbox" name="extras" value="Dış cephe asansörlü taşıma"><span>Dış cephe asansörlü taşıma</span></label>
+          <label class="quoteChoice"><input type="checkbox" name="extras" value="Eşya depolama"><span>Eşya depolama</span></label>
+          <label class="quoteChoice"><input type="checkbox" name="extras" value="Koli ve ambalaj malzemesi temini"><span>Koli ve ambalaj malzemesi temini</span></label>
+          <small>Birden fazla ek hizmet seçebilirsiniz.</small>
+        </fieldset>
+        <button class="btn btnGold" id="quoteNext" type="button">Devam Et →</button>
+        <div class="formNote">* Zorunlu alanlar. Diğer bilgileri isteğe bağlı doldurabilirsiniz.</div>
+      </fieldset>
+      <fieldset id="quoteStep2" class="quoteStep" aria-label="İletişim bilgileri" hidden disabled>
+        <div class="formGrid">
+          <div class="field"><label for="name">Adınız Soyadınız *</label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Adınız soyadınız"></div>
+          <div class="field"><label for="phone">Telefon numaranız *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="05xx xxx xx xx"></div>
+          <div class="field full"><label for="note">Eklemek istediğiniz bilgiler</label><textarea id="note" name="note" rows="4" maxlength="1500" placeholder="Site yönetimi, araç yanaşma durumu, özel eşyalar vb."></textarea></div>
+        </div>
+        <div class="quotePhoto"><strong>Fotoğraf veya video ile teklif</strong><p>Daha doğru bir teklif için eşyalarınızın fotoğraf ve videolarını, WhatsApp açıldıktan sonra sohbet üzerinden paylaşabilirsiniz.</p></div>
+        <button class="btn btnGold quoteSend" type="submit">WhatsApp'tan Ücretsiz Teklif İste</button>
+        <button class="btn quoteBack" id="quoteBack" type="button">← Taşınma bilgilerine dön</button>
+        <div class="formNote">WhatsApp açılır; bilgilerinizi kontrol edip mesajı kendiniz gönderirsiniz.</div>
+      </fieldset>
     </form>
   </div>
 </section>
@@ -856,22 +886,81 @@ const menuBtn=document.getElementById("menuBtn"),menu=document.getElementById("m
 menuBtn.addEventListener("click",()=>menu.classList.toggle("open"));
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.classList.remove("open")));
 
-document.getElementById("quoteForm").addEventListener("submit",function(e){
+const quoteForm=document.getElementById("quoteForm");
+const quoteStep1=document.getElementById("quoteStep1");
+const quoteStep2=document.getElementById("quoteStep2");
+function showQuoteStep(step){
+  const second=step===2;
+  quoteForm.dataset.step=String(step);
+  quoteStep1.hidden=second;
+  quoteStep2.hidden=!second;
+  quoteStep2.disabled=!second;
+  [1,2].forEach(i=>{
+    const progress=document.getElementById("quoteProgress"+i);
+    progress.classList.toggle("active",i===step);
+    if(i===step)progress.setAttribute("aria-current","step");else progress.removeAttribute("aria-current");
+  });
+  const focus=document.getElementById(second?"name":"from");
+  focus.focus({preventScroll:true});
+  if(window.innerWidth<=1020)quoteForm.scrollIntoView({block:"start",behavior:"instant"});
+}
+function nextQuoteStep(){
+  for(const id of ["from","to"]){
+    const field=document.getElementById(id);
+    field.setCustomValidity(field.value.trim()?"":"Lütfen bu alanı doldurun.");
+    if(!field.reportValidity())return;
+  }
+  showQuoteStep(2);
+}
+document.getElementById("quoteNext").addEventListener("click",nextQuoteStep);
+document.getElementById("quoteBack").addEventListener("click",()=>showQuoteStep(1));
+["from","to","name","phone"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener("input",()=>el.setCustomValidity(""));
+});
+quoteForm.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&quoteForm.dataset.step==="1"&&e.target.tagName==="INPUT"&&!["checkbox","radio"].includes(e.target.type)){
+    e.preventDefault();nextQuoteStep();
+  }
+});
+quoteForm.addEventListener("submit",function(e){
   e.preventDefault();
+  if(quoteForm.dataset.step!=="2"){nextQuoteStep();return;}
   const val=id=>document.getElementById(id).value.trim();
+  for(const id of ["name","phone"]){
+    const field=document.getElementById(id);
+    if(!val(id)){field.setCustomValidity("Lütfen bu alanı doldurun.");field.reportValidity();return;}
+  }
+  const packing=quoteForm.querySelector('input[name="packing"]:checked');
+  const extras=[...quoteForm.querySelectorAll('input[name="extras"]:checked')].map(el=>el.value);
   const msg=[
     "Merhaba, Zerenler Nakliyat'tan ücretsiz teklif almak istiyorum.",
     "",
-    "Ad Soyad: "+(val("name")||"-"),
-    "Telefon: "+(val("phone")||"-"),
-    "Nereden: "+(val("from")||"-"),
-    "Nereye: "+(val("to")||"-"),
+    "*TAŞINMA BİLGİLERİ*",
+    "Nereden: "+val("from"),
+    "Nereye: "+val("to"),
     "Hizmet: "+val("type"),
-    "Daire Tipi: "+(val("roomType")||"Belirtilmedi"),
-    "Tarih: "+(val("date")||"-"),
+    "Daire tipi: "+(val("roomType")||"Belirtilmedi"),
+    "Tarih: "+(val("date")||"Belirtilmedi"),
+    "",
+    "*MEVCUT EV*",
+    "Kat: "+(val("fromFloor")||"Belirtilmedi"),
+    "Asansör: "+(val("fromLift")||"Belirtilmedi"),
+    "",
+    "*YENİ EV*",
+    "Kat: "+(val("toFloor")||"Belirtilmedi"),
+    "Asansör: "+(val("toLift")||"Belirtilmedi"),
+    "",
+    "Kolileme: "+(packing?packing.value:"Belirtilmedi"),
+    "Ek hizmetler: "+(extras.length?extras.join(", "):"Belirtilmedi"),
+    "",
+    "*İLETİŞİM*",
+    "Ad Soyad: "+val("name"),
+    "Telefon: "+val("phone"),
     "Not: "+(val("note")||"-")
   ].join("\n");
-  window.open("https://wa.me/905073842936?text="+encodeURIComponent(msg),"_blank");
+  gtag_report_conversion();
+  window.open("https://wa.me/905073842936?text="+encodeURIComponent(msg),"_blank","noopener");
 });
 
 // Gallery lightbox
