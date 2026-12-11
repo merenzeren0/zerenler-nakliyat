@@ -118,9 +118,30 @@ document.addEventListener('click', function(e) {
   }
 
   if (link.getAttribute('href').startsWith('tel:')) {
-    gtag('event', 'conversion', {
-      send_to: 'AW-18115220044/4cC7CN73sscdEMykgb5D'
-    });
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const phoneUrl = link.getAttribute('href');
+    e.preventDefault();
+
+    // Allow the conversion event to complete before opening the dialer.
+    // A short independent fallback keeps the call link usable if the tag is blocked.
+    let opened = false;
+    let fallback;
+    function openDialer() {
+      if (opened) return;
+      opened = true;
+      clearTimeout(fallback);
+      window.location.href = phoneUrl;
+    }
+    fallback = setTimeout(openDialer, 800);
+    try {
+      gtag('event', 'conversion', {
+        send_to: 'AW-18115220044/4cC7CN73sscdEMykgb5D',
+        event_callback: openDialer,
+        event_timeout: 800
+      });
+    } catch (error) {
+      openDialer();
+    }
   }
 });
 
