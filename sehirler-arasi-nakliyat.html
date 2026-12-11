@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstanbul Şehirler Arası Evden Eve Nakliyat | Zerenler Nakliyat</title><meta name="description" content="Beykoz ve İstanbul çıkışlı veya İstanbul varışlı şehirler arası ev ve parça eşya taşımacılığı. Ücretsiz teklif alın."><link rel="canonical" href="https://zerenlernakliyat.com.tr/sehirler-arasi-nakliyat.html"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0c0e"><meta property="og:title" content="İstanbul Şehirler Arası Evden Eve Nakliyat | Zerenler Nakliyat"><meta property="og:description" content="Beykoz ve İstanbul çıkışlı veya İstanbul varışlı şehirler arası ev ve parça eşya taşımacılığı. Ücretsiz teklif alın."><meta property="og:url" content="https://zerenlernakliyat.com.tr/sehirler-arasi-nakliyat.html"><meta property="og:image" content="https://zerenlernakliyat.com.tr/fleet.jpeg">
+<!-- Google Ads - Consent Mode v2 -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+const consentKey = 'zerenler_cookie_consent_v1';
+let adsConsent = false;
+let googleTagLoaded = false;
+
+const deniedConsent = {
+  ad_storage: 'denied',
+  analytics_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+};
+
+gtag('consent', 'default', deniedConsent);
+
+function loadGoogleTag() {
+  adsConsent = true;
+
+  gtag('consent', 'update', {
+    ad_storage: 'granted',
+    analytics_storage: 'denied',
+    ad_user_data: 'granted',
+    ad_personalization: 'denied'
+  });
+
+  if (!googleTagLoaded) {
+    googleTagLoaded = true;
+
+    gtag('set', 'allow_ad_personalization_signals', false);
+    gtag('js', new Date());
+    gtag('config', 'AW-18115220044');
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18115220044';
+    document.head.appendChild(script);
+  }
+}
+
+function getConsent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(consentKey));
+    if (saved && saved.expires > Date.now()) {
+      return saved.choice;
+    }
+  } catch (e) {}
+  return null;
+}
+
+let cookieChoice = getConsent();
+
+if (cookieChoice === 'accepted') {
+  loadGoogleTag();
+}
+
+function setCookieConsent(choice) {
+  const wasLoaded = googleTagLoaded;
+  cookieChoice = choice;
+  let saved = false;
+
+  try {
+    localStorage.setItem(consentKey, JSON.stringify({
+      choice: choice,
+      expires: Date.now() + 180 * 86400000
+    }));
+    saved = true;
+  } catch (e) {}
+
+  if (choice === 'accepted') {
+    loadGoogleTag();
+  } else {
+    adsConsent = false;
+    gtag('consent', 'update', deniedConsent);
+
+    document.cookie.split(';').forEach(function(cookie) {
+      const name = cookie.split('=')[0].trim();
+      if (name.startsWith('_gcl_')) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=zerenlernakliyat.com.tr';
+      }
+    });
+
+    if (wasLoaded && saved) {
+      window.location.reload();
+      return;
+    }
+  }
+
+  document.getElementById('zn-cookie-banner').hidden = true;
+}
+
+/* WhatsApp conversion */
+function gtag_report_conversion() {
+  if (!adsConsent) return;
+
+  gtag('event', 'conversion', {
+    send_to: 'AW-18115220044/uUmxCNHJqscdEMykgb5D'
+  });
+}
+
+/* WhatsApp and phone click tracking */
+document.addEventListener('click', function(e) {
+  if (!adsConsent) return;
+
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+
+  if (link.getAttribute('href').startsWith('https://wa.me/')) {
+    gtag_report_conversion();
+  }
+
+  if (link.getAttribute('href').startsWith('tel:')) {
+    gtag('event', 'conversion', {
+      send_to: 'AW-18115220044/4cC7CN73sscdEMykgb5D'
+    });
+  }
+});
+
+document.addEventListener('submit', function(e) {
+  if (e.target.id === 'quoteForm') {
+    gtag_report_conversion();
+  }
+}, true);
+
+/* Cookie consent panel */
+document.addEventListener('DOMContentLoaded', function() {
+  const panel = document.createElement('div');
+  panel.id = 'zn-cookie-banner';
+  panel.hidden = cookieChoice !== null;
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', 'Çerez tercihleri');
+
+  panel.innerHTML = `
+    <strong>Çerez Tercihleriniz</strong>
+    <p>İzninizle Google Ads reklam performansını
+    ve telefon/WhatsApp tıklamalarını ölçmek için
+    reklam çerezleri kullanıyoruz. Tercihinizi
+    istediğiniz zaman değiştirebilirsiniz.</p>
+    <p>Reddetmeniz iletişim hizmetlerimizi etkilemez.
+    Tercihiniz 180 gün boyunca saklanır.</p>
+    <div class="zn-cookie-buttons">
+      <button type="button" id="zn-cookie-accept">Kabul Et</button>
+      <button type="button" id="zn-cookie-reject">Reddet</button>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.id = 'zn-cookie-settings';
+  settings.textContent = 'Çerez Tercihleri';
+  document.body.appendChild(settings);
+
+  document.getElementById('zn-cookie-accept').onclick =
+    function() { setCookieConsent('accepted'); };
+
+  document.getElementById('zn-cookie-reject').onclick =
+    function() { setCookieConsent('rejected'); };
+
+  settings.onclick = function() {
+    panel.hidden = !panel.hidden;
+  };
+});
+</script>
+
+<style>
+#zn-cookie-banner {
+  position: fixed;
+  bottom: 65px;
+  left: 15px;
+  width: calc(100% - 30px);
+  max-width: 400px;
+  box-sizing: border-box;
+  background: #101218;
+  color: #ffffff;
+  border: 1px solid #c8a45d;
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 99999;
+  box-shadow: 0 8px 30px rgba(0,0,0,.3);
+  font-family: Arial, sans-serif;
+}
+
+#zn-cookie-banner[hidden] {
+  display: none !important;
+}
+
+#zn-cookie-banner strong {
+  font-size: 18px;
+  color: #e6c378;
+}
+
+#zn-cookie-banner p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 10px 0;
+}
+
+.zn-cookie-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.zn-cookie-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #c8a45d;
+  border-radius: 7px;
+  background: #c8a45d;
+  color: #101218;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#zn-cookie-settings {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  z-index: 99998;
+  background: #101218;
+  color: #e6c378;
+  border: 1px solid #c8a45d;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+</style>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,Arial,sans-serif;color:#17191c;background:#fbfaf7}a{color:inherit}a:focus-visible{outline:3px solid #c49a53;outline-offset:4px}.wrap{width:min(1120px,92%);margin:auto}.top{background:#090a0b;color:#fff;padding:10px 0;font-size:13px}.top .wrap,.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.nav{padding:20px 0}.brand{font-family:Georgia,serif;font-size:26px;font-weight:bold;text-decoration:none}.brand small{display:block;font:700 11px system-ui;color:#85652f;letter-spacing:1px}.nav nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}.nav nav a{text-decoration:none}.hero{background:#111316;color:#fff;padding:54px 0}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}.hero img{width:100%;max-height:370px;object-fit:cover;border-radius:8px}.over{color:#efd49a;font-weight:800;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(36px,5vw,60px);margin:12px 0 20px}h2{font-size:29px;margin:0 0 12px}p{margin:0 0 16px}.hero p{color:#ddd}.btn{display:inline-block;border-radius:30px;background:#d6b674;color:#111;font-weight:800;padding:12px 20px;text-decoration:none;margin:6px 8px 0 0}.btn.alt{background:#fff}.crumb{font-size:13px;color:#666;padding:20px 0}.layout{display:grid;grid-template-columns:1fr 310px;gap:36px;padding:0 0 60px}.copy section{padding:24px 0;border-bottom:1px solid #e7e1d6}.copy p{color:#45474a}.side{background:#f0eae0;border:1px solid #e7e1d6;border-radius:8px;padding:24px;align-self:start}.side a:not(.btn){display:block;padding:10px 0;border-bottom:1px solid #ddd1c0;text-decoration:none}.side h2{font-size:25px}.cta{background:#151719;color:#fff;padding:32px 0}.footer{background:#090a0b;color:#ddd;padding:30px 0 84px;font-size:14px}.footer a{margin-right:18px}.floatbar{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:100}.floatbar a{border-radius:24px;background:#20ad60;color:#fff;text-decoration:none;font-size:14px;font-weight:800;padding:12px 20px;box-shadow:0 4px 16px #0003}.floatbar a:last-child{background:#141619}@media(max-width:760px){.hero .wrap,.layout{grid-template-columns:1fr}.hero{padding:32px 0}.hero img{max-height:250px}.nav{padding:14px 0}.floatbar{left:10px;right:10px}.floatbar a{flex:1;text-align:center}.top .wrap{justify-content:center}.side{margin-top:0}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"İstanbul Şehirler Arası Evden Eve Nakliyat","url":"https://zerenlernakliyat.com.tr/sehirler-arasi-nakliyat.html","description":"Beykoz ve İstanbul çıkışlı veya İstanbul varışlı şehirler arası ev ve parça eşya taşımacılığı. Ücretsiz teklif alın.","isPartOf":{"@type":"WebSite","name":"Zerenler Nakliyat","url":"https://zerenlernakliyat.com.tr/"}}</script></head>
+<body><div class="top"><div class="wrap"><span>Beykoz merkezli • İstanbul geneli • Türkiye geneli</span><a href="tel:+905073842936">0507 384 29 36</a><a href="tel:+905357641759">0535 764 17 59</a></div></div>
+<header class="wrap nav"><a class="brand" href="/">Zerenler Nakliyat<small>PROFESYONEL TAŞIMACILIK</small></a><nav aria-label="Ana menü"><a href="/">Ana Sayfa</a><a href="/#hizmetler">Hizmetlerimiz</a><a href="/#calismalar">Çalışmalarımız</a><a href="/#teklif">Ücretsiz Teklif</a></nav></header>
+<main><section class="hero"><div class="wrap"><div><div class="over">Beykoz merkezli • İstanbul geneli</div><h1>İstanbul Şehirler Arası Evden Eve Nakliyat</h1><p>İstanbul’dan başka bir şehre veya başka bir şehirden İstanbul’a taşınırken yükleme ve teslimat günlerini birlikte planlamak önemlidir.</p><a class="btn" href="/#teklif">Ücretsiz Teklif Al</a><a class="btn alt" href="https://wa.me/905073842936?text=Merhaba%2C%20%C4%B0stanbul%20%C5%9Eehirler%20Aras%C4%B1%20Evden%20Eve%20Nakliyat%20hakk%C4%B1nda%20%C3%BCcretsiz%20teklif%20almak%20istiyorum.">WhatsApp'tan Yaz</a></div><img src="/fleet.jpeg" alt="Zerenler Nakliyat araçları" fetchpriority="high"></div></section>
+<div class="wrap"><nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana Sayfa</a> / İstanbul Şehirler Arası Evden Eve Nakliyat</nav><div class="layout"><article class="copy"><section><h2>Uzun mesafeli taşıma planı</h2><p>İki adres, eşya miktarı ve tarih belirlendikten sonra uygun araç, ekip, paketleme, güzergâh ve teslimat koşulları değerlendirilir.</p></section><section><h2>Eşyaları uzun yola hazırlamak</h2><p>Hassas yüzeyler uygun malzemelerle korunur, söküm gerektiren parçalar belirlenir. Kolileri içeriklerine göre işaretlemek ve kişisel belgeleri ayrı tutmak yerleşimi kolaylaştırır.</p></section><section><h2>Komple ev veya parça eşya</h2><p>Komple ev için araç kapasitesi eşya hacmine göre belirlenir. Daha az miktarda mobilya, beyaz eşya veya koli için parça taşıma seçeneği sorulabilir. Rota ve teslimat zamanı önceden netleştirilir.</p></section><section><h2>Şehirler arası fiyatlar</h2><p>Mesafe, eşya hacmi, araç kapasitesi, yükleme ve indirme koşulları ile paketleme kapsamı fiyatı etkiler. İki il ve ilçeyi, kat bilgilerini ve tarih esnekliğini paylaşın.</p></section></article><aside class="side"><h2>Taşınmanızı planlayalım</h2><p>Adres, eşya miktarı ve tarih bilgilerinizi paylaşın.</p><a class="btn" href="/#teklif">Ücretsiz Ekspertiz ve Teklif</a><a href="tel:+905073842936">0507 384 29 36</a><h2 style="margin-top:28px">Diğer hizmetler</h2><a href="/istanbul-evden-eve-nakliyat.html">İstanbul Evden Eve Nakliyat</a><a href="/evden-eve-nakliyat-fiyatlari.html">İstanbul Evden Eve Nakliyat Fiyatları</a><a href="/asansorlu-nakliyat.html">İstanbul Asansörlü Nakliyat</a><a href="/esya-depolama.html">İstanbul Eşya Depolama</a><a href="/#calismalar">Gerçek taşıma fotoğrafları</a></aside></div></div>
+<section class="cta"><div class="wrap"><h2>İstanbul’da taşınmanız için bize ulaşın.</h2><p>Beykoz merkezli, İstanbul’un tüm ilçelerinde ve şehirler arası teklif alabilirsiniz.</p><a class="btn" href="/#teklif">Teklif Formu</a><a class="btn alt" href="https://wa.me/905073842936?text=Merhaba%2C%20%C4%B0stanbul%20%C5%9Eehirler%20Aras%C4%B1%20Evden%20Eve%20Nakliyat%20hakk%C4%B1nda%20%C3%BCcretsiz%20teklif%20almak%20istiyorum.">WhatsApp</a></div></section></main>
+<footer class="footer"><div class="wrap"><strong>Zerenler Nakliyat</strong><p>Beykoz / İstanbul • İstanbul geneli ve şehirler arası taşımacılık</p><a href="/">Ana Sayfa</a><a href="/#kurumsal">Hakkımızda</a><a href="/#teklif">İletişim</a><p>© 2026 Zerenler Nakliyat.</p></div></footer><div class="floatbar"><a href="https://wa.me/905073842936?text=Merhaba%2C%20%C4%B0stanbul%20%C5%9Eehirler%20Aras%C4%B1%20Evden%20Eve%20Nakliyat%20hakk%C4%B1nda%20%C3%BCcretsiz%20teklif%20almak%20istiyorum.">WhatsApp</a><a href="tel:+905073842936">Hemen Ara</a></div></body></html>
