@@ -559,6 +559,58 @@ footer h4{color:#fff;margin:0 0 15px}footer a{display:block;margin:8px 0;font-si
   </div>
 </div>
 
+<section class="offer" id="teklif">
+  <div class="container offerGrid">
+    <div>
+      <div class="eyebrow">Hızlı iletişim</div>
+      <h2>Taşınmanız için ücretsiz ön değerlendirme alın.</h2>
+      <p>Formu doldurduğunuzda bilgileriniz WhatsApp mesajına hazırlanır. Göndermeden önce mesajı görüp düzenleyebilirsiniz.</p>
+
+      <div class="contactCards">
+        <a class="contactCard" href="tel:+905073842936"><small>Telefon 1</small><b>0507 384 29 36</b></a>
+        <a class="contactCard" href="tel:+905357641759"><small>Telefon 2</small><b>0535 764 17 59</b></a>
+      </div>
+    </div>
+
+    <form class="form" id="quoteForm">
+      <h3>Ücretsiz Teklif Formu</h3>
+      <div class="formGrid">
+        <div class="field"><label>Ad Soyad</label><input id="name" placeholder="Adınız soyadınız"></div>
+        <div class="field"><label>Telefon</label><input id="phone" inputmode="tel" placeholder="05xx xxx xx xx"></div>
+        <div class="field"><label>Nereden?</label><input id="from" placeholder="İlçe / İl"></div>
+        <div class="field"><label>Nereye?</label><input id="to" placeholder="İlçe / İl"></div>
+        <div class="field"><label>Taşıma Türü</label>
+          <select id="type">
+            <option>Evden Eve Nakliyat</option>
+            <option>Şehirler Arası Nakliyat</option>
+            <option>Parça Eşya Taşıma</option>
+            <option>Eşya Depolama</option>
+            <option>Paketleme / Montaj</option>
+          </select>
+        </div>
+        <div class="field"><label>Tahmini Tarih</label><input id="date" type="date"></div>
+        <div class="field full"><label for="roomType">Daire Tipi (Oda Sayısı)</label>
+          <select id="roomType" name="roomType">
+            <option value="">Daire tipini seçiniz</option>
+            <option>1+0 (Stüdyo)</option>
+            <option>1+1</option>
+            <option>2+1</option>
+            <option>3+1</option>
+            <option>4+1</option>
+            <option>5+1</option>
+            <option>6+1 ve üzeri</option>
+            <option>Dubleks / Villa</option>
+            <option>Diğer / Uygulanamaz</option>
+          </select>
+        </div>
+        <div class="field full"><label>Not</label><textarea id="note" rows="3" placeholder="Kat, asansör, eşya miktarı veya eklemek istediğiniz bilgi"></textarea></div>
+      </div>
+      <button class="btn btnGold" type="submit">WhatsApp'tan Teklif İste</button>
+      <div class="formNote">Form gönderildiğinde WhatsApp açılır; mesaj sizin onayınızla gönderilir.</div>
+    </form>
+  </div>
+</section>
+
 <section id="kurumsal">
   <div class="container storyGrid">
     <div class="storyVisual" id="araclar">
@@ -742,43 +794,7 @@ footer h4{color:#fff;margin:0 0 15px}footer a{display:block;margin:8px 0;font-si
   </div>
 </section>
 
-<section class="offer" id="teklif">
-  <div class="container offerGrid">
-    <div>
-      <div class="eyebrow">Hızlı iletişim</div>
-      <h2>Taşınmanız için ücretsiz ön değerlendirme alın.</h2>
-      <p>Formu doldurduğunuzda bilgileriniz WhatsApp mesajına hazırlanır. Göndermeden önce mesajı görüp düzenleyebilirsiniz.</p>
 
-      <div class="contactCards">
-        <a class="contactCard" href="tel:+905073842936"><small>Telefon 1</small><b>0507 384 29 36</b></a>
-        <a class="contactCard" href="tel:+905357641759"><small>Telefon 2</small><b>0535 764 17 59</b></a>
-      </div>
-    </div>
-
-    <form class="form" id="quoteForm">
-      <h3>Ücretsiz Teklif Formu</h3>
-      <div class="formGrid">
-        <div class="field"><label>Ad Soyad</label><input id="name" placeholder="Adınız soyadınız"></div>
-        <div class="field"><label>Telefon</label><input id="phone" inputmode="tel" placeholder="05xx xxx xx xx"></div>
-        <div class="field"><label>Nereden?</label><input id="from" placeholder="İlçe / İl"></div>
-        <div class="field"><label>Nereye?</label><input id="to" placeholder="İlçe / İl"></div>
-        <div class="field"><label>Taşıma Türü</label>
-          <select id="type">
-            <option>Evden Eve Nakliyat</option>
-            <option>Şehirler Arası Nakliyat</option>
-            <option>Parça Eşya Taşıma</option>
-            <option>Eşya Depolama</option>
-            <option>Paketleme / Montaj</option>
-          </select>
-        </div>
-        <div class="field"><label>Tahmini Tarih</label><input id="date" type="date"></div>
-        <div class="field full"><label>Not</label><textarea id="note" rows="3" placeholder="Kat, asansör, eşya miktarı veya eklemek istediğiniz bilgi"></textarea></div>
-      </div>
-      <button class="btn btnGold" type="submit">WhatsApp'tan Teklif İste</button>
-      <div class="formNote">Form gönderildiğinde WhatsApp açılır; mesaj sizin onayınızla gönderilir.</div>
-    </form>
-  </div>
-</section>
 
 <section id="sss">
   <div class="container">
@@ -847,6 +863,7 @@ document.getElementById("quoteForm").addEventListener("submit",function(e){
     "Nereden: "+(val("from")||"-"),
     "Nereye: "+(val("to")||"-"),
     "Hizmet: "+val("type"),
+    "Daire Tipi: "+(val("roomType")||"Belirtilmedi"),
     "Tarih: "+(val("date")||"-"),
     "Not: "+(val("note")||"-")
   ].join("\n");
